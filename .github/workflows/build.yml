@@ -19,7 +19,6 @@ on:
         options:
           - current
           - edge
-          - vendor
 
       image_type:
         description: Image type
@@ -53,5 +52,7 @@ jobs:
           armbian_kernel_branch: ${{ inputs.kernel }}
           armbian_release: ${{ inputs.release }}
           armbian_ui: ${{ inputs.image_type }}
-          armbian_runner_clean: "no"
           armbian_compress: "sha,img,xz"
+          armbian_release_title: "Orange Pi Zero 3 - ${{ inputs.release }} - ${{ inputs.kernel }} - ${{ inputs.image_type }}"
+          armbian_release_tag: "build-${{ github.run_id }}-${{ github.run_attempt }}"
+          armbian_release_prerelease: "true"
