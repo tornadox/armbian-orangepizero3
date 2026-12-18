@@ -53,5 +53,5 @@ jobs:
           armbian_kernel_branch: ${{ inputs.kernel }}
           armbian_release: ${{ inputs.release }}
           armbian_ui: ${{ inputs.image_type }}
-          armbian_runner_clean: "yes"
+          armbian_runner_clean: "no"
           armbian_compress: "sha,img,xz"
