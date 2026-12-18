@@ -1,0 +1,57 @@
+name: Build Armbian Orange Pi Zero 3
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Distribution
+        type: choice
+        default: trixie
+        options:
+          - bookworm
+          - trixie
+          - noble
+
+      kernel:
+        description: Kernel branch
+        type: choice
+        default: current
+        options:
+          - current
+          - edge
+          - vendor
+
+      image_type:
+        description: Image type
+        type: choice
+        default: minimal
+        options:
+          - minimal
+          - server
+
+      framework:
+        description: Armbian framework branch or tag
+        type: string
+        default: main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+
+    steps:
+      - name: Build Armbian
+        uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: orangepizero3
+          armbian_target: build
+          armbian_branch: ${{ inputs.framework }}
+          armbian_kernel_branch: ${{ inputs.kernel }}
+          armbian_release: ${{ inputs.release }}
+          armbian_ui: ${{ inputs.image_type }}
+          armbian_runner_clean: "yes"
+          armbian_compress: "sha,img,xz"
